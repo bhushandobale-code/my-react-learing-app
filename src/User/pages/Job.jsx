@@ -1,56 +1,18 @@
-
-import { useState } from "react";
 import "../styles/Home.css";
 import JobCard from "../components/JobCard";
-
+import { useState,useEffect} from "react";
 function Job() {
   const [searchTerm, setSearchTerm] = useState("");
 
   // Jobs data
-  const jobs = [
-    {
-      id: 1,
-      title: "React Developer",
-      company: "TCS",
-      location: "Pune",
-      salary: "₹3-5 LPA",
-    },
-    {
-      id: 2,
-      title: "Angular Developer",
-      company: "HCL",
-      location: "Mumbai",
-      salary: "₹3-5 LPA",
-    },
-    {
-      id: 3,
-      title: "Flutter Developer",
-      company: "Cognizant",
-      location: "Pune",
-      salary: "₹4-6 LPA",
-    },
-    {
-      id: 4,
-      title: "Laravel Developer",
-      company: "Wipro",
-      location: "Nagpur",
-      salary: "₹3-4 LPA",
-    },
-    {
-      id: 5,
-      title: "PHP Developer",
-      company: "TCS",
-      location: "Pune",
-      salary: "₹3-6 LPA",
-    },
-    {
-      id: 6,
-      title: "Python Developer",
-      company: "HCL",
-      location: "Hyderabad",
-      salary: "₹3-5 LPA",
-    },
-  ];
+ const [jobs, setJobs]=useState([]);
+ useEffect(()=>{
+  fetch("http://localhost:8080/api/jobs")
+  .then((res)=>res.json())
+  .then((data)=> setJobs(data))
+  .catch((err)=>console.error("Error fetching jobs:",err));
+
+ },[])
 
   // Filter logic
   const filteredJobs = jobs.filter((job) => {

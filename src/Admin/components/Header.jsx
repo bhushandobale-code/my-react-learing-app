@@ -1,13 +1,22 @@
 import React from 'react'
-import './Header.css';
+import '../styles/Header.css';
+import logo from "../../assets/logo.png";
+import { Link } from 'react-router-dom';
  function Header() {
-
+return (
    <div className="header-container">
-      <h1>Header</h1>
+         <Link className="navbar-brand" to="/">
+          <img
+            src={logo}
+            alt="TalentGrid Logo"
+            className="navbar-logo"
+          />
+        </Link>
       <div className="header-container-box">
-         <div className="header-item">Dashboard</div> 
+         <div className="header-item">Admin</div> 
             
       </div>
    </div>
- }
- 
+ )
+}
+ export default Header;

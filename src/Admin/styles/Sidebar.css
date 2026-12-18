@@ -1,6 +1,6 @@
  .sidebar-container {
     width: 250px;
-    background-color: #212529;
+    background-color: #1E222B;
     height: 100vh;
     position: fixed;
     color:white;
@@ -38,3 +38,12 @@
         margin-top: 20px;
         color: #ff6b6b;
     }
+    .sidebar-item a {
+    text-decoration: none;
+    color: #ced4da;
+    display: block;
+}
+
+.sidebar-item a:hover {
+    color: white;
+}
